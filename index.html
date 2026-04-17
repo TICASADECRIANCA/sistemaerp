@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Rossi ERP - Sistema Integrado</title>
+    <title>DPTECH - ERP | Rossi Representações</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <style>
         :root {
             --rossi-blue: #002d5b;
             --rossi-light: #f4f7f6;
-            --rossi-accent: #004a94;
+            --dptech-accent: #004a94;
             --danger-red: #e74c3c;
             --success-green: #27ae60;
             --warning-orange: #f39c12;
@@ -19,7 +19,7 @@
         body { background-color: var(--rossi-light); font-family: 'Segoe UI', sans-serif; margin: 0; overflow: hidden; height: 100vh; }
 
         /* Header e Sidebar */
-        .app-header { background: var(--rossi-blue); color: white; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1050; }
+        .app-header { background: var(--rossi-blue); color: white; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1050; border-bottom: 2px solid var(--dptech-accent); }
         .sidebar { height: 100vh; width: 280px; position: fixed; left: -280px; background: white; transition: 0.3s; z-index: 2000; box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
         .sidebar.active { left: 0; }
         .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1900; }
@@ -32,18 +32,18 @@
 
         /* Estilos da HOME (Banner Metas) */
         .meta-banner { background: white; padding: 15px; border-bottom: 1px solid #ddd; }
-        .section-title { background: var(--rossi-accent); color: white; padding: 8px 15px; margin: 15px 15px 0 15px; border-radius: 8px 8px 0 0; font-size: 0.75rem; font-weight: bold; }
+        .section-title { background: var(--dptech-accent); color: white; padding: 8px 15px; margin: 15px 15px 0 15px; border-radius: 8px 8px 0 0; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
         .card-container { background: white; border-radius: 0 0 8px 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin: 0 15px 20px 15px; }
 
-        /* Cards de Listagem (Clientes/Produtos) */
+        /* Cards de Listagem */
         .card-rossi { background: white; border-radius: 10px; border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin: 10px 15px; padding: 12px; position: relative; }
         .pendencia-icon { color: var(--danger-red); position: absolute; right: 12px; top: 12px; }
 
         /* Barra de Pedido Ativo */
-        .order-summary { position: fixed; bottom: 60px; width: 100%; background: var(--rossi-blue); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; z-index: 999; }
+        .order-summary { position: fixed; bottom: 60px; width: 100%; background: var(--rossi-blue); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; z-index: 999; border-top: 2px solid var(--warning-orange); }
 
         /* Bottom Nav */
-        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; border-top: 1px solid #ddd; z-index: 1000; }
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; border-top: 1px solid #ddd; z-index: 1000; height: 60px; }
         .nav-item { flex: 1; text-align: center; padding: 8px 0; color: #888; text-decoration: none; font-size: 0.7rem; background: none; border: none; }
         .nav-item.active { color: var(--rossi-blue); font-weight: bold; }
         .nav-item i { display: block; font-size: 1.5rem; }
@@ -58,53 +58,55 @@
 
     <header class="app-header">
         <button class="btn text-white p-0" onclick="toggleSidebar()"><i class="material-icons">menu</i></button>
-        <span id="header-title" class="fw-bold">BEM VINDO AO ROSSI ERP</span>
-        <i class="material-icons">cloud_queue</i>
+        <span id="header-title" class="fw-bold">DPTECH - ERP</span>
+        <i class="material-icons">cloud_done</i>
     </header>
 
     <div id="sidebar" class="sidebar">
         <div class="p-4 text-center bg-light">
+            <h5 class="fw-bold text-primary mb-1">DPTECH</h5>
+            <small class="d-block mb-3 text-muted">Rossi Representações</small>
             <img src="https://i.pravatar.cc/100?u=rossi" class="rounded-circle mb-2" width="60">
             <h6 class="mb-0">136 - HEBERT ROSSI</h6>
-            <small class="text-muted">v2.0.10 - Android 13</small>
+            <small class="text-muted">Versão: 2.0.10</small>
         </div>
         <div class="list-group list-group-flush">
-            <button class="list-group-item list-group-item-action" onclick="showSection('home')"><i class="material-icons align-middle me-2">home</i> Home</button>
-            <button class="list-group-item list-group-item-action" onclick="showSection('pedidos')"><i class="material-icons align-middle me-2">description</i> Pedidos</button>
-            <button class="list-group-item list-group-item-action" onclick="showSection('produtos')"><i class="material-icons align-middle me-2">shopping_cart</i> Produtos</button>
-            <button class="list-group-item list-group-item-action" onclick="showSection('clientes')"><i class="material-icons align-middle me-2">groups</i> Clientes</button>
-            <button class="list-group-item list-group-item-action" onclick="showSection('conexao')"><i class="material-icons align-middle me-2">cloud_sync</i> Conexão</button>
+            <button class="list-group-item list-group-item-action" onclick="showSection('home')"><i class="material-icons align-middle me-2">home</i> Início (Dashboard)</button>
+            <button class="list-group-item list-group-item-action" onclick="showSection('clientes')"><i class="material-icons align-middle me-2">groups</i> Meus Clientes</button>
+            <button class="list-group-item list-group-item-action" onclick="showSection('pedidos')"><i class="material-icons align-middle me-2">description</i> Meus Pedidos</button>
+            <button class="list-group-item list-group-item-action" onclick="showSection('produtos')"><i class="material-icons align-middle me-2">inventory_2</i> Catálogo / Kits</button>
+            <button class="list-group-item list-group-item-action" onclick="showSection('conexao')"><i class="material-icons align-middle me-2">sync</i> Sincronizar Dados</button>
         </div>
     </div>
 
     <section id="view-home" class="view-section active">
         <div class="meta-banner shadow-sm">
             <div class="row align-items-center mb-2">
-                <div class="col-6"><strong>ROSSI REP.</strong></div>
-                <div class="col-6 text-end small">Vendedor: <span class="text-primary">HEBERT</span></div>
+                <div class="col-7"><strong>Rossi Representações</strong></div>
+                <div class="col-5 text-end small">ID: <span class="text-primary">136-HEBERT</span></div>
             </div>
             <div class="d-flex justify-content-between small fw-bold">
                 <span class="text-primary">Meta: R$ 70.000,00</span>
-                <span class="text-success">Atingido: R$ 42.500,00</span>
+                <span class="text-success">Alcançado: R$ 42.550,00</span>
             </div>
-            <div class="progress mt-2" style="height: 10px; border-radius: 5px;">
-                <div class="progress-bar bg-success" style="width: 60%"></div>
+            <div class="progress mt-2" style="height: 12px; border-radius: 6px;">
+                <div class="progress-bar bg-success progress-bar-striped" style="width: 60%"></div>
             </div>
         </div>
 
-        <div class="section-title"><span>NOTIFICAÇÕES</span></div>
+        <div class="section-title"><span>Notificações / Alertas</span></div>
         <div class="card-container">
             <div class="p-3 border-bottom d-flex align-items-center">
-                <i class="material-icons text-danger me-3 fs-1">report_problem</i>
-                <div><strong class="d-block small">Atualização pendente!</strong><small class="text-muted">Último envio: Ontem</small></div>
+                <i class="material-icons text-danger me-3 fs-1">error_outline</i>
+                <div><strong class="d-block small">Sincronização Necessária!</strong><small class="text-muted">Preços de Arroz e Fécula desatualizados.</small></div>
             </div>
             <div class="p-3 d-flex align-items-center">
-                <i class="material-icons text-primary me-3 fs-1">send</i>
-                <div><strong class="d-block small">2 Pedidos Não Enviados</strong><small class="text-muted">Clique para sincronizar.</small></div>
+                <i class="material-icons text-primary me-3 fs-1">move_to_inbox</i>
+                <div><strong class="d-block small">2 Pedidos prontos para envio</strong><small class="text-muted">Aguardando conexão com a fábrica.</small></div>
             </div>
         </div>
 
-        <div class="section-title"><span>GRÁFICO DE VENDAS</span></div>
+        <div class="section-title"><span>Desempenho de Vendas</span></div>
         <div class="card-container p-3 text-center">
             <div class="chart-circle"></div>
             <div class="d-flex justify-content-center gap-3 small mt-2">
@@ -117,10 +119,11 @@
 
     <section id="view-clientes" class="view-section">
         <div class="p-3">
-            <input type="text" class="form-control border-0 shadow-sm mb-3" placeholder="Buscar Cliente...">
+            <label class="small fw-bold text-muted mb-2">BUSCAR NA BASE ROSSI:</label>
+            <input type="text" class="form-control border-0 shadow-sm mb-3" placeholder="Razão Social ou CNPJ...">
             
-            <div class="card-rossi" onclick="startOrder('SUPERMERCADO SILVA')">
-                <i class="material-icons pendencia-icon">error_outline</i>
+            <div class="card-rossi" onclick="startOrder('SUPERMERCADO SILVA LTDA')">
+                <i class="material-icons pendencia-icon">warning</i>
                 <h6 class="fw-bold mb-0">SUPERMERCADO SILVA LTDA</h6>
                 <small class="text-muted">CNPJ: 12.345.678/0001-00</small><br>
                 <span class="badge bg-light text-dark border">FORTALEZA - CE</span>
@@ -135,40 +138,49 @@
     </section>
 
     <section id="view-criar-pedido" class="view-section">
-        <div class="bg-dark text-white p-2 text-center small">
-            PEDIDO PARA: <span id="current-order-client" class="fw-bold text-warning">-</span>
+        <div class="bg-primary text-white p-2 text-center small">
+            PEDIDO ATIVO: <span id="current-order-client" class="fw-bold text-warning">-</span>
         </div>
         
         <div class="p-3">
-            <div class="card-rossi d-flex align-items-center">
+            <div class="card-rossi d-flex align-items-center mb-2">
                 <div class="flex-grow-1">
                     <h6 class="mb-0 fw-bold">Suco Jandaia Caju 1L</h6>
                     <small class="text-success">Estoque: 150 CX</small><br>
                     <strong class="text-primary">R$ 68,40 (Cx)</strong>
                 </div>
-                <input type="number" class="form-control text-center" style="width: 70px;" value="0" onchange="calcTotal()">
+                <input type="number" class="form-control text-center qty-input" style="width: 70px;" value="0" onchange="calcTotal()">
             </div>
 
-            <div class="card-rossi d-flex align-items-center">
+            <div class="card-rossi d-flex align-items-center mb-2">
                 <div class="flex-grow-1">
                     <h6 class="mb-0 fw-bold">Arroz Tipo 1 (5kg)</h6>
                     <small class="text-success">Estoque: 400 FD</small><br>
                     <strong class="text-primary">R$ 145,00 (Fd)</strong>
                 </div>
-                <input type="number" class="form-control text-center" style="width: 70px;" value="0" onchange="calcTotal()">
+                <input type="number" class="form-control text-center qty-input" style="width: 70px;" value="0" onchange="calcTotal()">
+            </div>
+
+            <div class="card-rossi d-flex align-items-center mb-2">
+                <div class="flex-grow-1">
+                    <h6 class="mb-0 fw-bold">Fécula de Mandioca 1kg</h6>
+                    <small class="text-success">Estoque: 220 FD</small><br>
+                    <strong class="text-primary">R$ 92,00 (Fd)</strong>
+                </div>
+                <input type="number" class="form-control text-center qty-input" style="width: 70px;" value="0" onchange="calcTotal()">
             </div>
         </div>
 
         <div class="order-summary shadow">
-            <span>TOTAL:</span>
+            <span>VALOR TOTAL:</span>
             <span id="order-total-value">R$ 0,00</span>
         </div>
     </section>
 
     <section id="view-produtos" class="view-section">
         <div class="p-3">
-            <h6 class="fw-bold border-bottom pb-2">Catálogo de Produtos</h6>
-            <div class="card-rossi">
+            <h6 class="fw-bold border-bottom pb-2">Catálogo Rossi Representações</h6>
+            <div class="card-rossi border-start border-4 border-primary">
                 <h6 class="text-primary fw-bold">SUCO JANDAIA MANGA 1L</h6>
                 <div class="row text-center small mt-2">
                     <div class="col-4 border-end">Estoque<br><strong>85 CX</strong></div>
@@ -176,16 +188,23 @@
                     <div class="col-4">Unid.<br><strong>R$ 5,70</strong></div>
                 </div>
             </div>
+            <div class="card-rossi border-start border-4 border-warning">
+                <h6 class="text-warning fw-bold">KIT PROMOCIONAL JANDAIA</h6>
+                <small class="text-muted">Leve 10 caixas e pague 9. Válido até 30/04.</small>
+            </div>
         </div>
     </section>
 
     <section id="view-conexao" class="view-section">
         <div class="p-4 text-center">
-            <i class="material-icons text-primary" style="font-size: 5rem;">cloud_done</i>
-            <h5 class="fw-bold mt-3">Rossi ERP v2.0</h5>
-            <p class="text-muted">Sincronize seus dados diariamente para evitar erros de preço.</p>
+            <h4 class="fw-bold text-primary">DPTECH - ERP</h4>
+            <p class="text-muted small">Powered for Rossi Representações</p>
+            <i class="material-icons text-primary" style="font-size: 5rem;">sync</i>
+            <h5 class="fw-bold mt-3">Sincronização de Dados</h5>
+            <p class="text-muted">Clique abaixo para baixar tabelas de Arroz, Suco, Leite e Fécula.</p>
             <button class="btn btn-warning w-100 py-3 fw-bold shadow-sm mb-3">VERIFICAR ATUALIZAÇÃO</button>
-            <button class="btn btn-danger w-100 py-3 fw-bold shadow-sm">SAIR DO SISTEMA</button>
+            <button class="btn btn-outline-danger w-100 py-2">SAIR DO SISTEMA</button>
+            <div class="mt-4 small text-muted">Aparelho: Mobile Web PWA<br>Plataforma: DPTECH CLOUD</div>
         </div>
     </section>
 
@@ -213,8 +232,16 @@
             const navItem = document.getElementById('nav-' + sectionId);
             if(navItem) navItem.classList.add('active');
 
-            const titulos = { 'home': 'BEM VINDO AO ROSSI ERP', 'clientes': 'SELECIONE O CLIENTE', 'criar-pedido': 'MONTANDO PEDIDO', 'produtos': 'CATÁLOGO', 'conexao': 'SOBRE O SISTEMA' };
-            document.getElementById('header-title').innerText = titulos[sectionId] || 'ROSSI ERP';
+            // Atualização dinâmica do Título do Header
+            const titulos = { 
+                'home': 'DPTECH - ERP', 
+                'clientes': 'ROSSI - CLIENTES', 
+                'criar-pedido': 'NOVO PEDIDO', 
+                'produtos': 'ROSSI - CATÁLOGO', 
+                'pedidos': 'HISTÓRICO',
+                'conexao': 'SINCRONIZAÇÃO' 
+            };
+            document.getElementById('header-title').innerText = titulos[sectionId] || 'DPTECH - ERP';
 
             document.getElementById('sidebar').classList.remove('active');
             document.querySelector('.overlay').classList.remove('active');
@@ -226,11 +253,15 @@
         }
 
         function calcTotal() {
-            // Simulação de cálculo: R$ 100 fixo por unidade para o protótipo
             let total = 0;
-            document.querySelectorAll('#view-criar-pedido input').forEach(i => {
-                total += (parseInt(i.value) || 0) * 100;
+            // Simulando preços fixos para os inputs da tela de pedido
+            const inputs = document.querySelectorAll('.qty-input');
+            const precos = [68.40, 145.00, 92.00];
+            
+            inputs.forEach((input, index) => {
+                total += (parseInt(input.value) || 0) * precos[index];
             });
+            
             document.getElementById('order-total-value').innerText = 'R$ ' + total.toLocaleString('pt-BR', {minimumFractionDigits: 2});
         }
     </script>
