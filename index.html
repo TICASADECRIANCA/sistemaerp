@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Rossi ERP - Navegável</title>
+    <title>DPTECH ERP - Vendas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <style>
@@ -16,30 +16,33 @@
 
         body { background-color: var(--rossi-light); font-family: 'Segoe UI', sans-serif; overflow: hidden; height: 100vh; }
 
-        /* Header */
+        /* Header e Sidebar */
         .app-header { background: var(--rossi-blue); color: white; padding: 15px; display: flex; align-items: center; justify-content: space-between; z-index: 1050; position: relative; }
-
-        /* Sidebar */
         .sidebar { height: 100vh; width: 280px; position: fixed; left: -280px; background: white; transition: 0.3s; z-index: 2000; box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
         .sidebar.active { left: 0; }
         .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1900; }
         .overlay.active { display: block; }
 
         /* Navegação de Telas */
-        .view-section { display: none; height: calc(100vh - 130px); overflow-y: auto; padding: 15px; padding-bottom: 80px; }
+        .view-section { display: none; height: calc(100vh - 130px); overflow-y: auto; padding: 15px; padding-bottom: 100px; }
         .view-section.active { display: block; }
 
-        /* Cards Estilizados */
-        .card-rossi { background: white; border-radius: 12px; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 12px; padding: 15px; }
-        .pendencia-icon { color: var(--danger-red); font-size: 1.3rem; float: right; }
-
+        /* Cards e Listas */
+        .card-rossi { background: white; border-radius: 12px; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 12px; padding: 12px; }
+        .product-img { width: 50px; height: 50px; background: #eee; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        
+        /* Botões e Inputs */
+        .qty-input { width: 60px; text-align: center; border: 1px solid #ddd; border-radius: 5px; font-weight: bold; }
+        .btn-add { background: var(--rossi-blue); color: white; border: none; border-radius: 5px; padding: 5px 10px; }
+        
         /* Abas Inferiores */
         .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; border-top: 1px solid #ddd; z-index: 1000; }
-        .nav-item { flex: 1; text-align: center; padding: 10px 0; color: #888; text-decoration: none; font-size: 0.75rem; }
+        .nav-item { flex: 1; text-align: center; padding: 10px 0; color: #888; text-decoration: none; font-size: 0.75rem; border: none; background: none; }
         .nav-item.active { color: var(--rossi-blue); font-weight: bold; }
         .nav-item i { display: block; font-size: 1.6rem; }
 
-        .fab { position: fixed; bottom: 85px; right: 20px; background: var(--rossi-blue); color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        /* Aba de Totais Flutuante */
+        .order-summary { position: fixed; bottom: 65px; width: 100%; background: var(--rossi-blue); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -48,144 +51,160 @@
 
     <header class="app-header">
         <button class="btn text-white" onclick="toggleSidebar()"><i class="material-icons">menu</i></button>
-        <span id="header-title" class="fw-bold">ROSSI REPRESENTAÇÕES</span>
-        <i class="material-icons">notifications</i>
+        <span id="header-title" class="fw-bold text-uppercase">Rossi Vendas</span>
+        <i class="material-icons" onclick="showSection('home')">home</i>
     </header>
 
     <div id="sidebar" class="sidebar">
         <div class="p-4 text-center bg-light">
             <img src="https://i.pravatar.cc/100?u=rossi" class="rounded-circle mb-2" width="60">
-            <h6 class="mb-0">001 - Denis</h6>
-            <small class="text-muted">Online</small>
+            <h6 class="mb-0 text-uppercase">136 - HEBERT ROSSI</h6>
         </div>
         <div class="list-group list-group-flush">
-            <a href="#" class="list-group-item list-group-item-action" onclick="showSection('home')"><i class="material-icons align-middle me-2">home</i> Home</a>
-            <a href="#" class="list-group-item list-group-item-action" onclick="showSection('clientes')"><i class="material-icons align-middle me-2">groups</i> Clientes</a>
-            <a href="#" class="list-group-item list-group-item-action" onclick="showSection('pedidos')"><i class="material-icons align-middle me-2">description</i> Pedidos</a>
-            <a href="#" class="list-group-item list-group-item-action" onclick="showSection('produtos')"><i class="material-icons align-middle me-2">shopping_cart</i> Produtos</a>
-            <a href="#" class="list-group-item list-group-item-action" onclick="showSection('conexao')"><i class="material-icons align-middle me-2">cloud_sync</i> Conexão</a>
+            <button class="list-group-item list-group-item-action" onclick="showSection('home')"><i class="material-icons align-middle me-2">home</i> Home</button>
+            <button class="list-group-item list-group-item-action" onclick="showSection('clientes')"><i class="material-icons align-middle me-2">groups</i> Clientes</button>
+            <button class="list-group-item list-group-item-action" onclick="showSection('produtos')"><i class="material-icons align-middle me-2">inventory_2</i> Catálogo de Produtos</button>
+            <button class="list-group-item list-group-item-action" onclick="showSection('pedidos')"><i class="material-icons align-middle me-2">list_alt</i> Meus Pedidos</button>
         </div>
     </div>
 
     <section id="view-home" class="view-section active">
-        <div class="card-rossi text-center">
-            <h5 class="fw-bold text-primary">Bem-vindo, Denis!</h5>
-            <p class="text-muted small">Você tem 2 pedidos pendentes de sincronização.</p>
-            <button class="btn btn-warning btn-sm w-100 fw-bold" onclick="showSection('conexao')">SINCRONIZAR AGORA</button>
+        <div class="card-rossi bg-primary text-white text-center py-4">
+            <h4>Olá, Rossi!</h4>
+            <p class="mb-0">Sincronize para atualizar preços de arroz e fécula.</p>
         </div>
-        <h6>Resumo de Vendas</h6>
-        <div class="row g-2">
-            <div class="col-6"><div class="card-rossi text-center"><small>Hoje</small><br><strong class="text-success">R$ 4.250</strong></div></div>
-            <div class="col-6"><div class="card-rossi text-center"><small>Mês</small><br><strong class="text-primary">R$ 82.100</strong></div></div>
+        <div class="row g-2 mt-2">
+            <div class="col-12"><button class="btn btn-warning w-100 py-3 fw-bold shadow-sm" onclick="showSection('clientes')"> + NOVO PEDIDO</button></div>
         </div>
     </section>
 
     <section id="view-clientes" class="view-section">
         <div class="input-group mb-3 shadow-sm">
             <span class="input-group-text bg-white border-0"><i class="material-icons text-muted">search</i></span>
-            <input type="text" class="form-control border-0" placeholder="Buscar razão ou CNPJ...">
+            <input type="text" class="form-control border-0" placeholder="Buscar cliente...">
         </div>
-
-        <div class="card-rossi" onclick="alert('Iniciando pedido para Silva...')">
-            <i class="material-icons pendencia-icon">error_outline</i>
-            <h6 class="fw-bold mb-0">SILVA & OLIVEIRA SUPERMERCADOS</h6>
-            <small class="text-muted d-block">CNPJ: 12.345.678/0001-90</small>
-            <small class="badge bg-light text-dark border">FORTALEZA - CE</small>
+        <div class="card-rossi d-flex justify-content-between align-items-center" onclick="startOrder('SUPERMERCADO SILVA')">
+            <div>
+                <h6 class="fw-bold mb-0">SUPERMERCADO SILVA</h6>
+                <small class="text-muted">CNPJ: 12.345.678/0001-90</small>
+            </div>
+            <i class="material-icons text-primary">arrow_forward_ios</i>
         </div>
-
-        <div class="card-rossi">
-            <h6 class="fw-bold mb-0">MERCADINHO DO POVO LTDA</h6>
-            <small class="text-muted d-block">CNPJ: 98.765.432/0001-11</small>
-            <small class="badge bg-light text-dark border">MARACANAÚ - CE</small>
-        </div>
-
-        <div class="card-rossi">
-            <i class="material-icons pendencia-icon">error_outline</i>
-            <h6 class="fw-bold mb-0">ATACADÃO DAS FÉCULAS BRASIL</h6>
-            <small class="text-muted d-block">CNPJ: 44.555.666/0001-22</small>
-            <small class="badge bg-light text-dark border">CAUCAIA - CE</small>
+        <div class="card-rossi d-flex justify-content-between align-items-center" onclick="startOrder('MERCADINHO DO POVO')">
+            <div>
+                <h6 class="fw-bold mb-0">MERCADINHO DO POVO</h6>
+                <small class="text-muted">CNPJ: 99.000.111/0001-22</small>
+            </div>
+            <i class="material-icons text-primary">arrow_forward_ios</i>
         </div>
     </section>
 
-    <section id="view-pedidos" class="view-section">
-        <div class="d-flex justify-content-between mb-3">
-            <h6 class="fw-bold">Últimos Pedidos</h6>
-            <span class="badge bg-primary">Total: 12</span>
+    <section id="view-criar-pedido" class="view-section">
+        <div class="alert alert-secondary py-2 small mb-3">
+            <strong>Cliente:</strong> <span id="current-order-client">-</span>
+        </div>
+
+        <div class="d-flex overflow-auto mb-3 pb-2" style="white-space: nowrap;">
+            <button class="btn btn-sm btn-dark me-2">Todos</button>
+            <button class="btn btn-sm btn-outline-dark me-2">Suco Jandaia</button>
+            <button class="btn btn-sm btn-outline-dark me-2">Arroz</button>
+            <button class="btn btn-sm btn-outline-dark me-2">Leite</button>
+            <button class="btn btn-sm btn-outline-dark me-2">Fécula</button>
+        </div>
+
+        <div id="order-items-list">
+            <div class="card-rossi d-flex align-items-center">
+                <div class="product-img me-3"><i class="material-icons text-muted">liquor</i></div>
+                <div class="flex-grow-1">
+                    <h6 class="mb-0 fw-bold">Suco Jandaia Caju 1L</h6>
+                    <small class="text-success">Estoque: 120 CX</small><br>
+                    <strong class="text-primary">R$ 68,40 (Cx)</strong>
+                </div>
+                <div><input type="number" class="qty-input" value="0" onchange="updateTotal(this, 68.40)"></div>
+            </div>
+
+            <div class="card-rossi d-flex align-items-center">
+                <div class="product-img me-3"><i class="material-icons text-muted">Bakery_dining</i></div>
+                <div class="flex-grow-1">
+                    <h6 class="mb-0 fw-bold">Arroz Tipo 1 (5kg)</h6>
+                    <small class="text-success">Estoque: 500 FD</small><br>
+                    <strong class="text-primary">R$ 145,00 (Fd)</strong>
+                </div>
+                <div><input type="number" class="qty-input" value="0" onchange="updateTotal(this, 145.00)"></div>
+            </div>
+        </div>
+
+        <div class="order-summary shadow">
+            <span>TOTAL DO PEDIDO:</span>
+            <span id="order-total-value">R$ 0,00</span>
+        </div>
+        <button class="btn btn-success w-100 py-3 fw-bold mt-2" onclick="showSection('pedidos')">FINALIZAR PEDIDO</button>
+    </section>
+
+    <section id="view-produtos" class="view-section">
+        <h6 class="fw-bold mb-3">Consulta de Catálogo</h6>
+        <div class="card-rossi">
+            <div class="d-flex justify-content-between">
+                <h6 class="fw-bold text-primary">SUCO JANDAIA MANGA 1L</h6>
+                <span class="badge bg-light text-dark">Suco</span>
+            </div>
+            <hr class="my-2">
+            <div class="row text-center">
+                <div class="col-4 border-end"><small class="d-block text-muted">Estoque</small><strong>85 CX</strong></div>
+                <div class="col-4 border-end"><small class="d-block text-muted">Preço Cx</small><strong>R$ 68,40</strong></div>
+                <div class="col-4"><small class="d-block text-muted">Unit.</small><strong>R$ 5,70</strong></div>
+            </div>
         </div>
         <div class="card-rossi border-start border-warning border-4">
-            <div class="d-flex justify-content-between">
-                <strong>#1055 - SILVA & OLIVEIRA</strong>
-                <span class="text-warning fw-bold small">PENDENTE</span>
-            </div>
-            <small class="text-muted">Suco Jandaia • R$ 850,00</small>
-        </div>
-        <div class="card-rossi border-start border-success border-4">
-            <div class="d-flex justify-content-between">
-                <strong>#1054 - MERCADINHO POVO</strong>
-                <span class="text-success fw-bold small">ENVIADO</span>
-            </div>
-            <small class="text-muted">Arroz • R$ 2.400,00</small>
-        </div>
-        <button class="fab" onclick="showSection('clientes')"><i class="material-icons">add</i></button>
-    </section>
-
-    <section id="view-conexao" class="view-section">
-        <div class="card-rossi text-center py-5">
-            <i class="material-icons text-primary" style="font-size: 4rem;">cloud_sync</i>
-            <h5 class="mt-3 fw-bold">Sincronização</h5>
-            <p class="text-muted">Atualize tabelas de preços, estoque e envie seus pedidos para a Rossi.</p>
-            <button class="btn btn-primary w-100 p-3 fw-bold mb-3">ATUALIZAR DADOS (FÁBRICA)</button>
-            <button class="btn btn-outline-secondary w-100">LIMPAR CACHE</button>
+            <h6 class="fw-bold text-warning">KIT PROMOCIONAL JANDAIA</h6>
+            <small>Compre 10 caixas e ganhe 1 de brinde.</small>
         </div>
     </section>
 
     <nav class="bottom-nav">
-        <a href="#" class="nav-item active" id="nav-home" onclick="showSection('home')">
-            <i class="material-icons">home</i>Home
-        </a>
-        <a href="#" class="nav-item" id="nav-clientes" onclick="showSection('clientes')">
-            <i class="material-icons">groups</i>Clientes
-        </a>
-        <a href="#" class="nav-item" id="nav-pedidos" onclick="showSection('pedidos')">
-            <i class="material-icons">list_alt</i>Pedidos
-        </a>
-        <a href="#" class="nav-item" id="nav-conexao" onclick="showSection('conexao')">
-            <i class="material-icons">sync</i>Conexão
-        </a>
+        <button class="nav-item active" id="nav-home" onclick="showSection('home')"><i class="material-icons">home</i>Home</button>
+        <button class="nav-item" id="nav-clientes" onclick="showSection('clientes')"><i class="material-icons">groups</i>Clientes</button>
+        <button class="nav-item" id="nav-produtos" onclick="showSection('produtos')"><i class="material-icons">inventory_2</i>Produtos</button>
+        <button class="nav-item" id="nav-pedidos" onclick="showSection('pedidos')"><i class="material-icons">list_alt</i>Pedidos</button>
     </nav>
 
     <script>
+        let currentTotal = 0;
+
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.querySelector('.overlay').classList.toggle('active');
         }
 
         function showSection(sectionId) {
-            // Esconde todas as seções
             document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-            // Remove active dos nav-items
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             
-            // Mostra a selecionada
-            document.getElementById('view-' + sectionId).classList.add('active');
-            
-            // Ativa o ícone na barra inferior (se existir na barra)
+            const target = document.getElementById('view-' + sectionId);
+            if(target) target.classList.add('active');
+
             const navItem = document.getElementById('nav-' + sectionId);
             if(navItem) navItem.classList.add('active');
 
-            // Muda o título do Header
-            const titulos = {
-                'home': 'ROSSI REPRESENTAÇÕES',
-                'clientes': 'MEUS CLIENTES',
-                'pedidos': 'HISTÓRICO DE PEDIDOS',
-                'produtos': 'CATÁLOGO DE PRODUTOS',
-                'conexao': 'CONEXÃO E ATUALIZAÇÃO'
-            };
-            document.getElementById('header-title').innerText = titulos[sectionId];
-
-            // Fecha sidebar se estiver aberta
+            document.getElementById('header-title').innerText = sectionId.replace('-',' ');
             document.getElementById('sidebar').classList.remove('active');
             document.querySelector('.overlay').classList.remove('active');
+        }
+
+        function startOrder(clientName) {
+            document.getElementById('current-order-client').innerText = clientName;
+            showSection('criar-pedido');
+        }
+
+        function updateTotal(input, price) {
+            const qty = parseFloat(input.value) || 0;
+            // Lógica simples para o protótipo: soma todos os campos
+            let total = 0;
+            document.querySelectorAll('.qty-input').forEach(inp => {
+                // Aqui estamos simulando, no real cada input teria seu preço atrelado
+                total += (parseFloat(inp.value) || 0) * 70; // Preço médio simulado
+            });
+            document.getElementById('order-total-value').innerText = 'R$ ' + total.toLocaleString('pt-BR', {minimumFractionDigits: 2});
         }
     </script>
 </body>
